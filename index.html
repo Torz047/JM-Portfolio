@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Michael L. Bantucan — Portfolio</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg-primary:#ffffff;--bg-secondary:#f5f5f4;--text-primary:#1a1a1a;--text-secondary:#6b6b6b;
+    --border:#e5e5e3;--blue:#185FA5;--blue-light:#E6F1FB;--blue-mid:#B5D4F4;--green-light:#EAF3DE;--green:#3B6D11;--green-border:#97C459;
+    --radius-md:8px;--radius-lg:12px;
+  }
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--text-primary);background:#fff;line-height:1.6}
+  a{text-decoration:none;color:inherit}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;border-bottom:0.5px solid var(--border);position:sticky;top:0;background:#fff;z-index:100}
+  .nav-logo{font-size:15px;font-weight:500}
+  .nav-links{display:flex;gap:1.5rem}
+  .nav-links a{font-size:13px;color:var(--text-secondary);cursor:pointer}
+  .nav-links a:hover{color:var(--text-primary)}
+  .hire-btn{font-size:13px;background:var(--text-primary);color:#fff;padding:6px 16px;border-radius:var(--radius-md);cursor:pointer;border:none}
+
+  /* HERO */
+  .hero{padding:4rem 2rem 3rem;max-width:780px;margin:0 auto}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+  .badge{font-size:12px;padding:4px 12px;border-radius:var(--radius-md);background:var(--bg-secondary);color:var(--text-secondary);border:0.5px solid var(--border)}
+  .badge.avail{background:var(--green-light);color:var(--green);border-color:var(--green-border)}
+  .hero h1{font-size:32px;font-weight:500;line-height:1.2;margin-bottom:1rem}
+  .hero h1 span{color:var(--blue)}
+  .hero-sub{font-size:16px;color:var(--text-secondary);line-height:1.7;margin-bottom:2rem;max-width:600px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:2rem}
+  .stat{background:var(--bg-secondary);border-radius:var(--radius-md);padding:1rem;text-align:center}
+  .stat-num{font-size:24px;font-weight:500;color:var(--blue)}
+  .stat-label{font-size:12px;color:var(--text-secondary);margin-top:4px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-primary{font-size:13px;background:var(--blue);color:#fff;padding:8px 20px;border-radius:var(--radius-md);cursor:pointer;border:none}
+  .btn-secondary{font-size:13px;background:transparent;color:var(--text-primary);padding:8px 20px;border-radius:var(--radius-md);cursor:pointer;border:0.5px solid var(--border)}
+
+  /* SECTIONS */
+  .section{padding:3rem 2rem;max-width:780px;margin:0 auto}
+  .section-label{font-size:12px;color:var(--blue);font-weight:500;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem}
+  .section-title{font-size:22px;font-weight:500;margin-bottom:0.5rem}
+  .section-sub{font-size:14px;color:var(--text-secondary);margin-bottom:2rem;line-height:1.6}
+  .divider{border:none;border-top:0.5px solid var(--border)}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .skill-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem}
+  .skill-icon{font-size:18px;margin-bottom:8px}
+  .skill-title{font-size:14px;font-weight:500;margin-bottom:4px}
+  .skill-desc{font-size:12px;color:var(--text-secondary);line-height:1.5}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{font-size:11px;padding:3px 9px;border-radius:var(--radius-md);background:var(--bg-secondary);color:var(--text-secondary);border:0.5px solid var(--border)}
+
+  /* EXPERIENCE */
+  .exp-list{display:flex;flex-direction:column;gap:1.5rem}
+  .exp-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap;gap:8px}
+  .exp-role{font-size:15px;font-weight:500}
+  .exp-period{font-size:12px;color:var(--text-secondary);background:var(--bg-secondary);padding:3px 10px;border-radius:var(--radius-md);border:0.5px solid var(--border)}
+  .exp-company{font-size:13px;color:var(--blue);margin-bottom:10px}
+  .exp-dots{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .exp-dots li{font-size:13px;color:var(--text-secondary);padding-left:14px;position:relative;line-height:1.5}
+  .exp-dots li::before{content:"•";position:absolute;left:0;color:var(--blue)}
+
+  /* EDUCATION */
+  .edu-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;display:flex;gap:1rem;align-items:flex-start}
+  .edu-icon{width:44px;height:44px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .edu-degree{font-size:14px;font-weight:500;margin-bottom:4px}
+  .edu-school{font-size:13px;color:var(--blue);margin-bottom:4px}
+  .edu-year{font-size:12px;color:var(--text-secondary)}
+
+  /* REFERENCES */
+  .refs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .ref-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.25rem}
+  .ref-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--blue);margin-bottom:10px}
+  .ref-name{font-size:13px;font-weight:500;margin-bottom:2px}
+  .ref-pos{font-size:12px;color:var(--text-secondary);margin-bottom:4px;line-height:1.4}
+  .ref-phone{font-size:12px;color:var(--blue)}
+
+  /* CONTACT */
+  .contact-card{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:2rem;text-align:center;border:0.5px solid var(--border)}
+  .contact-name{font-size:20px;font-weight:500;margin-bottom:0.5rem}
+  .contact-sub{font-size:14px;color:var(--text-secondary);margin-bottom:1.5rem}
+  .contact-items{display:flex;flex-direction:column;gap:10px;align-items:center;margin-bottom:1.5rem}
+  .contact-row{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-secondary)}
+  .contact-row strong{color:var(--text-primary)}
+  .flag-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .flag-badge{font-size:12px;padding:5px 14px;border-radius:var(--radius-md);background:var(--blue-light);color:var(--blue);border:0.5px solid var(--blue-mid)}
+
+  /* FOOTER */
+  footer{text-align:center;padding:2rem;font-size:12px;color:var(--text-secondary);border-top:0.5px solid var(--border)}
+
+  /* RESPONSIVE */
+  @media(max-width:600px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:24px}
+    nav{padding:0.75rem 1rem}
+    .nav-links{gap:1rem}
+    .section,.hero{padding-left:1rem;padding-right:1rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">John Michael Bantucan</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact"><button class="hire-btn">Hire me →</button></a>
+</nav>
+
+<div class="hero">
+  <div class="badges">
+    <div class="badge avail">Open to relocation</div>
+    <div class="badge">🇸🇬 Singapore</div>
+    <div class="badge">🇦🇺 Australia</div>
+    <div class="badge">🌏 Global</div>
+  </div>
+  <h1>John Michael L. Bantucan<br><span>Industrial Technologist &amp; Operations Professional</span></h1>
+  <p class="hero-sub">BS Industrial Technology graduate with hands-on experience in CNC machine operations, retail store management, financial transactions, and food service. Versatile, adaptable, and ready to contribute in manufacturing, operations, or any team environment abroad.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years experience</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Industries</div></div>
+    <div class="stat"><div class="stat-num">CNC</div><div class="stat-label">Machine operator</div></div>
+    <div class="stat"><div class="stat-num">5S</div><div class="stat-label">Trained</div></div>
+  </div>
+  <div class="cta-row">
+    <a href="#contact"><button class="btn-primary">Get in touch</button></a>
+    <a href="#experience"><button class="btn-secondary">View experience</button></a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="skills">
+  <div class="section-label">What I bring</div>
+  <div class="section-title">Skills &amp; expertise</div>
+  <div class="section-sub">A versatile mix of technical, operational, and interpersonal skills built across manufacturing, retail, and food service.</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-title">CNC &amp; Machining</div>
+      <div class="skill-desc">Operated CNC lathe and milling machines with precision quality measurement standards.</div>
+      <div class="skill-tags"><span class="tag">CNC Lathe</span><span class="tag">CNC Milling</span><span class="tag">5S</span><span class="tag">4M</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🏪</div>
+      <div class="skill-title">Store &amp; Treasury</div>
+      <div class="skill-desc">Led team sales goals, managed daily financial transactions, budgets, and performance reports.</div>
+      <div class="skill-tags"><span class="tag">Financial Records</span><span class="tag">Budgeting</span><span class="tag">Reporting</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-title">Marketing &amp; Admin</div>
+      <div class="skill-desc">Social media marketing, marketing campaigns, and basic Microsoft Office suite skills.</div>
+      <div class="skill-tags"><span class="tag">Social Media</span><span class="tag">MS Word</span><span class="tag">MS Excel</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-title">People &amp; Operations</div>
+      <div class="skill-desc">Team leadership, time management, customer service, and cross-team collaboration.</div>
+      <div class="skill-tags"><span class="tag">Teamwork</span><span class="tag">Customer Service</span><span class="tag">Leadership</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🍽️</div>
+      <div class="skill-title">Food Service</div>
+      <div class="skill-desc">Kitchen crew experience with food safety protocols, meal prep, and high-paced team coordination.</div>
+      <div class="skill-tags"><span class="tag">Food Safety</span><span class="tag">Meal Prep</span><span class="tag">Kitchen Ops</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔧</div>
+      <div class="skill-title">Quality &amp; Standards</div>
+      <div class="skill-desc">Knowledgeable in 5S methodology and 4M framework for process improvement and quality assurance.</div>
+      <div class="skill-tags"><span class="tag">Quality Control</span><span class="tag">Process Improvement</span></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="experience">
+  <div class="section-label">Career history</div>
+  <div class="section-title">Work experience</div>
+  <div class="section-sub">Diverse roles across manufacturing, retail, and food service — building versatility and resilience.</div>
+  <div class="exp-list">
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Store Officer / Treasury Assistant</div>
+        <div class="exp-period">Apr 2025 – Sep 2025</div>
+      </div>
+      <div class="exp-company">Ace Hardware Philippines Inc. · WM Balanga, Bataan</div>
+      <ul class="exp-dots">
+        <li>Led and motivated team to achieve sales goals and deliver excellent customer service</li>
+        <li>Prepared and submitted performance reports and managed daily financial transactions</li>
+        <li>Maintained financial records including budget preparation, expense tracking, and financial reporting</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Kitchen Crew</div>
+        <div class="exp-period">Mar 2024 – Jan 2025</div>
+      </div>
+      <div class="exp-company">Greenwich · SM Bataan</div>
+      <ul class="exp-dots">
+        <li>Prepared ingredients, cooked meals, and plated dishes to brand standards</li>
+        <li>Followed strict food safety protocols to prevent contamination</li>
+        <li>Collaborated with kitchen staff to ensure smooth and timely service</li>
+        <li>Managed time effectively to ensure dishes were served promptly during peak hours</li>
+      </ul>
+    </div>
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">CNC Machine Operator — Lathe / Milling</div>
+        <div class="exp-period">Oct 2022 – May 2023</div>
+      </div>
+      <div class="exp-company">Famous Secret Precision Machining Inc. (FSMI) · Silang, Cavite</div>
+      <ul class="exp-dots">
+        <li>Reviewed and supervised daily data for machine equipment and production output</li>
+        <li>Promoted and maintained 5S and 4M standards across the production floor</li>
+        <li>Maintained standard quality measurement of products to meet precision specifications</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="education">
+  <div class="section-label">Education</div>
+  <div class="section-title">Academic background</div>
+  <div class="section-sub" style="margin-bottom:1rem">Formally trained in industrial technology with a focus on mechanical systems and manufacturing.</div>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">BS Industrial Technology — Major in Mechanical Technology</div>
+      <div class="edu-school">Bataan Peninsula State University (Main Campus)</div>
+      <div class="edu-year">2019 – 2023</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="references">
+  <div class="section-label">References</div>
+  <div class="section-title">Character references</div>
+  <div class="section-sub" style="margin-bottom:1rem">Available for verification upon request.</div>
+  <div class="refs-grid">
+    <div class="ref-card">
+      <div class="ref-avatar">GM</div>
+      <div class="ref-name">Guilliani Effhia G. Montealegre</div>
+      <div class="ref-pos">Store Manager · Greenwich SM Bataan</div>
+      <div class="ref-phone">+63 939 471 0936</div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-avatar">CD</div>
+      <div class="ref-name">Christopher John B. Dela Peña</div>
+      <div class="ref-pos">Production Supervisor · Enplas Semi. Phil Inc.</div>
+      <div class="ref-phone">+63 915 518 4727</div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-avatar">JD</div>
+      <div class="ref-name">Jose Matthew Dasmariñas</div>
+      <div class="ref-pos">Store Supervisor · Ace Hardware Inc. Phil.</div>
+      <div class="ref-phone">+63 930 887 3334</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="contact">
+  <div class="section-label">Get in touch</div>
+  <div class="section-title">Let's connect</div>
+  <div class="contact-card">
+    <div class="contact-name">John Michael L. Bantucan</div>
+    <div class="contact-sub">Open to Singapore, Australia &amp; international roles · Available to relocate</div>
+    <div class="contact-items">
+      <div class="contact-row">📱 <strong>0927 682 7175</strong></div>
+      <div class="contact-row">✉️ <a href="mailto:jmlbantucan@gmail.com"><strong>jmlbantucan@gmail.com</strong></a></div>
+      <div class="contact-row">📍 212 Valencia St. Camacho, Balanga City, Bataan</div>
+    </div>
+    <div class="flag-row">
+      <div class="flag-badge">🇸🇬 Open to Singapore</div>
+      <div class="flag-badge">🇦🇺 Open to Australia</div>
+      <div class="flag-badge">🌏 Global roles welcome</div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 John Michael L. Bantucan · BS Industrial Technology · Philippines · Open to SG &amp; AU Relocation</footer>
+
+</body>
+</html>
